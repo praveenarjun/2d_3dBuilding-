@@ -5,8 +5,15 @@
  */
 
 import { GoogleGenerativeAI } from '@google/generative-ai';
+import dotenv from 'dotenv';
+dotenv.config();
 
-const GEMINI_API_KEY = 'AIzaSyCidzd8yVDQb7AFnheV3fXN_KiPgLnpl8Q';
+const GEMINI_API_KEY = process.env.GOOGLE_AI_API_KEY;
+
+if (!GEMINI_API_KEY) {
+    console.error('❌ Error: GOOGLE_AI_API_KEY environment variable is not set.');
+    process.exit(1);
+}
 
 async function testGemini() {
     console.log('🧪 Testing Gemini 2.5 API Connection...\n');
