@@ -106,7 +106,7 @@ export async function uploadFile(file: File, path: string): Promise<string> {
     const puter = getPuter();
 
     try {
-        const result = await puter.fs.write(path, file);
+        const result = await puter.fs.write(path, file, { createMissingParents: true });
         return result.path;
     } catch (error) {
         console.error('Error uploading file:', error);
